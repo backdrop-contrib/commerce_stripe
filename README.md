@@ -29,7 +29,7 @@ Includes integration with "Commerce Card On File" module.
 
 ## Current Maintainers
 
-* Seeking maintainers.
+* [Eli Lisseck](https://github.com/elisseck)
 
 ## Credit
 
