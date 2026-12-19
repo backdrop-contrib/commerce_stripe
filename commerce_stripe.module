@@ -342,7 +342,7 @@ function commerce_stripe_settings_form($settings) {
     '#type' => 'textfield',
     '#title' => t('Name'),
     '#description' => t('The name of your company or website.'),
-    '#default_value' => isset($settings['checkout_settings']['name']) ? $settings['checkout_settings']['name'] : config_get('system.performance', 'site_name'),
+    '#default_value' => isset($settings['checkout_settings']['name']) ? $settings['checkout_settings']['name'] : config_get('system.core', 'site_name'),
   );
   // Description
   $form['checkout_settings']['description'] = array(
