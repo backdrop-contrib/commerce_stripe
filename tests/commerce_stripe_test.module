@@ -9,16 +9,7 @@
  */
 function commerce_stripe_test_commerce_stripe_metadata($order) {
   return array(
-    'order_number' => $order->order_number,
     'whatever' => 'test',
-  );
-}
-
-/**
- * Implements hook_autoload_info().
- */
-function commerce_stripe_test_autoload_info() {
-  return array(
   );
 }
 
