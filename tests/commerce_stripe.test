@@ -34,7 +34,10 @@ class commerce_stripeTestCase extends BackdropWebTestCase {
    */
   public function testModule() {
     $order = (object) array(
+      'order_id' => 1,
       'order_number' => 1234,
+      'uid' => 0,
+      'mail' => 'customer@example.com',
     );
     $c = array();
     commerce_stripe_add_metadata($c, $order);
