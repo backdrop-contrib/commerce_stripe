@@ -243,7 +243,7 @@ function commerce_stripe_connect_default_settings() {
  */
 function commerce_stripe_connect_config_info() {
   $prefixes['commerce_stripe_connect.settings'] = array(
-    'label' => t('Commerce Stripe settings'),
+    'label' => t('Commerce Stripe Connect settings'),
     'group' => t('Configuration'),
   );
   return $prefixes;
@@ -253,7 +253,13 @@ function commerce_stripe_connect_config_info() {
  * Returns the Stripe Connect settings as an associative array.
  */
 function commerce_stripe_connect_get_settings() {
-  return config_get('commerce_stripe_connect.settings', 'commerce_stripe_connect_settings') + commerce_stripe_connect_default_settings();
+  $config = config('commerce_stripe_connect.settings');
+  $settings = array();
+  foreach (commerce_stripe_connect_default_settings() as $key => $default_value) {
+    $value = $config->get($key);
+    $settings[$key] = isset($value) ? $value : $default_value;
+  }
+  return $settings;
 }
 
 /**
@@ -268,7 +274,5 @@ function commerce_stripe_connect_get_setting($key, $default_value = NULL) {
  * Set the value for the given Stripe Connect setting key.
  */
 function commerce_stripe_connect_set_setting($key, $value) {
-  $settings = commerce_stripe_connect_get_settings();
-  $settings[$key] = $value;
-  config_set('commerce_stripe_connect.settings', 'commerce_stripe_connect_settings', $settings);
+  config_set('commerce_stripe_connect.settings', $key, $value);
 }
